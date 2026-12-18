@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOROCCO VIBES | Wear Your Culture</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f5f0;color:#171717;font-family:Arial,sans-serif}
+header{background:#111;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:23px;font-weight:900;letter-spacing:1px}
+.logo span{color:#d5a34b}
+nav{display:flex;gap:17px;align-items:center}
+nav a{color:white;text-decoration:none;font-size:14px}
+button{cursor:pointer;border:0;border-radius:5px;padding:11px 17px;font-weight:bold}
+.lang{background:#333;color:white}
+.hero{background:linear-gradient(120deg,#101010,#34302a);color:white;padding:75px 8%;text-align:center}
+.hero h1{font-size:clamp(36px,7vw,65px);margin:0 0 15px}
+.hero h1 span{color:#d5a34b}
+.hero p{color:#ddd;font-size:17px}
+.gold{background:#d5a34b;color:#111;margin-top:15px}
+section{padding:45px 7%}
+.section-title{text-align:center;margin-bottom:30px}
+.section-title h2{font-size:30px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px}
+.product{background:white;border-radius:10px;overflow:hidden;box-shadow:0 3px 15px #00000012}
+.product-art{height:230px;background:#171717;color:#d5a34b;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:28px;font-weight:900}
+.art2{background:#18364a;color:#f0d9ae}
+.art3{background:#a83b36;color:#fff0d9}
+.info{padding:17px}
+.info h3{margin:0 0 8px}
+.price{font-weight:bold;color:#a36c17;font-size:19px}
+.add{background:#171717;color:white;width:100%;margin-top:12px}
+.about{background:#eae4d9;text-align:center}
+footer{background:#111;color:white;text-align:center;padding:28px}
+.cart{background:#d5a34b;color:#111}
+#cartItems{padding:12px;background:#fff;border-radius:8px;margin-top:12px}
+input,select{width:100%;padding:13px;margin:7px 0 15px;border:1px solid #ccc;border-radius:5px;font-size:15px}
+#checkout{max-width:500px;margin:20px auto;background:white;padding:22px;border-radius:10px}
+@media(max-width:600px){header{justify-content:center}nav{flex-wrap:wrap;justify-content:center}.hero{padding:55px 5%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">MOROCCO <span>VIBES.</span></div>
+  <nav>
+    <a href="#home" id="navHome">الرئيسية</a>
+    <a href="#shop" id="navShop">المنتجات</a>
+    <a href="#about" id="navAbout">من نحن</a>
+    <button class="lang" onclick="changeLang()">FR / EN</button>
+    <button class="cart" onclick="document.querySelector('#checkout').scrollIntoView()">🛒 <span id="cartCount">0</span></button>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <h1>MOROCCO <span>VIBES</span></h1>
+  <p id="slogan">لبس ثقافتك. عيش أسلوبك.</p>
+  <button class="gold" onclick="document.querySelector('#shop').scrollIntoView()" id="discover">اكتشف المجموعة</button>
+</section>
+
+<section id="shop">
+  <div class="section-title">
+    <h2 id="shopTitle">المجموعة الجديدة</h2>
+    <p id="shopDesc">تصاميم مغربية بروح عصرية</p>
+  </div>
+  <div class="products">
+    <article class="product">
+      <div class="product-art">ESSAOUIRA<br>VIBES</div>
+      <div class="info">
+        <h3 id="p1">Essaouira T-Shirt</h3>
+        <p class="price">179 DH</p>
+        <button class="add" onclick="addToCart('Essaouira T-Shirt',179)" id="b1">أضف إلى السلة</button>
+      </div>
+    </article>
+    <article class="product">
+      <div class="product-art art2">MOROCCAN<br>ATAY</div>
+      <div class="info">
+        <h3 id="p2">Atay Collection</h3>
+        <p class="price">169 DH</p>
+        <button class="add" onclick="addToCart('Atay Collection',169)" id="b2">أضف إلى السلة</button>
+      </div>
+    </article>
+    <article class="product">
+      <div class="product-art art3">ZELLIGE<br>ART</div>
+      <div class="info">
+        <h3 id="p3">Zellige T-Shirt</h3>
+        <p class="price">189 DH</p>
+        <button class="add" onclick="addToCart('Zellige T-Shirt',189)" id="b3">أضف إلى السلة</button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <h2 id="aboutTitle">قصتنا مغربية</h2>
+  <p id="aboutText">MOROCCO VIBES علامة مستوحاة من الثقافة المغربية، تجمع بين التراث والموضة العصرية.</p>
+</section>
+
+<section>
+  <div id="checkout">
+    <h2 id="checkoutTitle">سلة المشتريات</h2>
+    <div id="cartItems">السلة فارغة</div>
+    <h3 id="total">المجموع: 0 DH</h3>
+    <h2 id="orderTitle">معلومات التوصيل</h2>
+    <form onsubmit="placeOrder(event)">
+      <label id="nameLabel">الاسم الكامل</label>
+      <input id="customer" required placeholder="الاسم الكامل">
+      <label id="phoneLabel">رقم الهاتف</label>
+      <input id="phone" required type="tel" placeholder="06XXXXXXXX">
+      <label id="cityLabel">المدينة والعنوان</label>
+      <input id="city" required placeholder="المدينة والعنوان">
+      <label id="sizeLabel">المقاس</label>
+      <select id="size">
+        <option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option>
+      </select>
+      <button class="gold" type="submit" id="orderButton">تأكيد الطلب - الدفع عند الاستلام</button>
+    </form>
+    <p id="notice" style="font-size:12px;color:#777"></p>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="logo">MOROCCO <span>VIBES.</span></div>
+  <p>WEAR YOUR CULTURE.</p>
+  <p>© 2026 MOROCCO VIBES</p>
+</footer>
+
+<script>
+let cart=[];
+let lang=0;
+function addToCart(name,price){
+ cart.push({name,price});
+ updateCart();
+}
+function updateCart(){
+ document.getElementById('cartCount').textContent=cart.length;
+ document.getElementById('cartItems').innerHTML=cart.length?
+ cart.map((x,i)=>`${x.name} - ${x.price} DH <button onclick="removeItem(${i})">×</button>`).join('<br>'):
+ 'السلة فارغة';
+ document.getElementById('total').textContent='المجموع: '+cart.reduce((s,x)=>s+x.price,0)+' DH';
+}
+function removeItem(i){cart.splice(i,1);updateCart()}
+function changeLang(){
+ lang=(lang+1)%3;
+ const ar=['الرئيسية','المنتجات','من نحن','لبس ثقافتك. عيش أسلوبك.','اكتشف المجموعة','المجموعة الجديدة','تصاميم مغربية بروح عصرية','أضف إلى السلة','قصتنا مغربية','MOROCCO VIBES علامة مستوحاة من الثقافة المغربية، تجمع بين التراث والموضة العصرية.','سلة المشتريات','معلومات التوصيل','الاسم الكامل','رقم الهاتف','المدينة والعنوان','المقاس','تأكيد الطلب - الدفع عند الاستلام','السلة فارغة','المجموع: '];
+ const fr=['Accueil','Produits','À propos','Porte ta culture. Vis ton style.','Découvrir','Nouvelle collection','Le style marocain moderne','Ajouter au panier','Notre histoire','Une marque inspirée de la culture marocaine.','Panier','Livraison','Nom complet','Téléphone','Ville et adresse','Taille','Commander - paiement à la livraison','Panier vide','Total : '];
+ const en=['Home','Shop','About','Wear your culture. Live your style.','Discover','New Collection','Modern Moroccan designs','Add to cart','Our Story','A brand inspired by Moroccan culture.','Shopping Cart','Delivery details','Full name','Phone number','City and address','Size','Place order - Cash on delivery','Cart is empty','Total: '];
+ let t=lang===0?ar:lang===1?fr:en;
+ document.documentElement.lang=lang===0?'ar':lang===1?'fr':'en';
+ document.documentElement.dir=lang===0?'rtl':'ltr';
+ ['navHome','navShop','navAbout','slogan','discover','shopTitle','shopDesc','b1','aboutTitle','aboutText','checkoutTitle','orderTitle','nameLabel','phoneLabel','cityLabel','sizeLabel','orderButton'].forEach((id,i)=>document.getElementById(id).textContent=t[i]);
+ ['p1','p2','p3'].forEach((id,i)=>document.getElementById(id).textContent=lang===0?['تيشورت الصويرة','مجموعة أتاي','تيشورت الزليج'][i]:['Essaouira T-Shirt','Atay Collection','Zellige T-Shirt'][i]);
+ ['b2','b3'].forEach(id=>document.getElementById(id).textContent=t[7]);
+ document.getElementById('cartItems').textContent=cart.length?'':t[17];
+ document.getElementById('total').textContent=t[18]+cart.reduce((s,x)=>s+x.price,0)+' DH';
+}
+function placeOrder(e){
+ e.preventDefault();
+ if(!cart.length){alert('السلة فارغة');return}
+ alert('هذه نسخة تجريبية. الطلب لم يتم إرساله أو حفظه بعد.');
+}
+</script>
+</body>
+</html>
